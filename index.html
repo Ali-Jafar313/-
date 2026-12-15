@@ -7,11 +7,279 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Aref+Ruqaa:wght@400;700&family=Aref+Ruqaa+Ink:wght@400;700&family=Cairo:wght@400;600;700;800&family=Changa:wght@400;600;700&family=El+Messiri:wght@400;600;700&family=Gulzar&family=Harmattan:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Katibeh&family=Lalezar&family=Lateef:wght@400;600;700&family=Mada:wght@400;600;700&family=Marhey:wght@400;600;700&family=Mirza:wght@400;600;700&family=Noto+Kufi+Arabic:wght@400;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Readex+Pro:wght@400;600;700&family=Reem+Kufi:wght@400;600;700&family=Reem+Kufi+Fun:wght@400;600;700&family=Reem+Kufi+Ink&family=Rakkas&family=Scheherazade+New:wght@400;600;700&family=Tajawal:wght@400;500;700;800&family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    .studio {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .topbar, .controls-bar, .stage-card, .box {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+    }
+    .topbar {
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .title-group { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      color: #0f172a;
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 24px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 12px;
+    }
+    .title-group h1 { margin: 0; font-size: 18px; }
+    .title-group small { color: #94a3b8; font-size: 12px; }
+    .top-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #f1f5f9;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { background: #334155; }
+    .btn.primary {
+      background: #38bdf8;
+      color: #0f172a;
+      border-color: #38bdf8;
+    }
+    .btn.active-toggle {
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+      border-color: #10b981;
+    }
+    .btn.locked-toggle {
+      background: rgba(248, 113, 113, 0.15);
+      color: #fca5a5;
+      border-color: #ef4444;
+    }
+    .btn.full { width: 100%; }
+    .controls-bar {
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    #textInput {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 24px;
+      font-family: 'Aref Ruqaa Ink', serif;
+      border: 1.5px solid #475569;
+      border-radius: 12px;
+      background: #0f172a;
+      color: #f8fafc;
+      outline: none;
+    }
+    #textInput:focus { border-color: #38bdf8; }
+    .grid-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 14px;
+      align-items: center;
+    }
+    .grid-controls label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    select {
+      height: 38px;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 4px 8px;
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: inherit;
+    }
+    input[type="color"] {
+      width: 100%;
+      height: 38px;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      background: #0f172a;
+      padding: 2px;
+      cursor: pointer;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: #38bdf8;
+      cursor: pointer;
+    }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+    .stage-card {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .canvas-box {
+      border: 1px dashed #475569;
+      border-radius: 12px;
+      overflow-x: auto;
+      background-image:
+        linear-gradient(45deg, #162032 25%, transparent 25%),
+        linear-gradient(-45deg, #162032 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #162032 75%),
+        linear-gradient(-45deg, transparent 75%, #162032 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+      display: flex;
+      justify-content: center;
+      padding: 10px;
+    }
+    canvas { max-width: 100%; height: auto; display: block; }
+    .strip-section { border-top: 1px solid #334155; padding-top: 12px; }
+    .strip-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .badge {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .char-strip { display: flex; flex-wrap: wrap; gap: 8px; }
+    .char-btn {
+      min-width: 46px;
+      height: 50px;
+      padding: 0 10px;
+      border: 1px solid #475569;
+      border-radius: 10px;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 24px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .char-btn.active {
+      background: #38bdf8;
+      color: #0f172a;
+      border-color: #38bdf8;
+    }
+    .side-panel { display: flex; flex-direction: column; gap: 14px; }
+    .box { padding: 16px; }
+    .box h3 { margin: 0 0 10px; font-size: 15px; }
+    .box-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .box-header h3 { margin: 0; }
+    .mini-val {
+      background: #38bdf8;
+      color: #0f172a;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .hint { margin: 0 0 12px; font-size: 12px; color: #94a3b8; line-height: 1.5; }
+    .density-pad {
+      position: relative;
+      width: 100%;
+      height: 145px;
+      border-radius: 12px;
+      border: 1px solid #475569;
+      background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+      cursor: crosshair;
+      touch-action: none;
+      overflow: hidden;
+    }
+    .crosshair-h, .crosshair-v {
+      position: absolute;
+      background: rgba(148, 163, 184, 0.22);
+      pointer-events: none;
+    }
+    .crosshair-h { left: 0; right: 0; top: 50%; height: 1px; }
+    .crosshair-v { top: 0; bottom: 0; left: 50%; width: 1px; }
+    .density-knob {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #38bdf8;
+      border: 3px solid #0f172a;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
+      transform: translate(-50%, -50%);
+      left: 45%;
+      top: 50%;
+      pointer-events: none;
+    }
+    .hidden { display: none; }
+    .active-char-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+    }
+    #activeCharPreview { font-size: 28px; }
+    .sub-block { margin-bottom: 12px; }
+    .sub-label { display: block; font-size: 12px; font-weight: 700; color: #cbd5e1; margin-bottom: 6px; }
+    .sub-block label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: #cbd5e1; }
+    .variants-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .variant-btn {
+      border: 1px solid #475569;
+      border-radius: 8px;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 6px 4px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .variant-btn.active { background: #38bdf8; color: #0f172a; border-color: #38bdf8; }
+  </style>
 </head>
 <body>
   <div class="studio">
-    <!-- شريط علوي مختصر وعملي -->
     <header class="topbar">
       <div class="title-group">
         <span class="logo">خط</span>
@@ -30,7 +298,6 @@
       </div>
     </header>
 
-    <!-- شريط الكتابة والخط والتوهج -->
     <section class="controls-bar">
       <div class="write-box">
         <input id="textInput" type="text" value="جمال الخط" placeholder="اكتب ما تريد هنا ليظهر فوراً..." />
@@ -76,7 +343,7 @@
 
         <label>
           <span>لون الحبر</span>
-          <input id="inkColor" type="color" value="#111827" />
+          <input id="inkColor" type="color" value="#f8fafc" />
         </label>
 
         <label>
@@ -101,14 +368,12 @@
       </div>
     </section>
 
-    <!-- مساحة العمل الرئيسية -->
     <main class="main-grid">
       <div class="stage-card">
         <div class="canvas-box">
           <canvas id="studioCanvas" width="1120" height="400"></canvas>
         </div>
 
-        <!-- شريط الحروف التفاعلي -->
         <div class="strip-section">
           <div class="strip-head">
             <span>اختر أي حرف لتعديله (أو اسحب النقطة لضبط كثافة التشكيل):</span>
@@ -118,9 +383,7 @@
         </div>
       </div>
 
-      <!-- اللوحة الجانبية: نقطة التحكم بالتشكيل + تعديل الحرف -->
       <aside class="side-panel">
-        <!-- نقطة تحكم حرة لكثافة التشكيل وتوزيعه -->
         <div class="box">
           <div class="box-header">
             <h3>نقطة كثافة التشكيل</h3>
@@ -134,7 +397,6 @@
           </div>
         </div>
 
-        <!-- تعديل الحرف المحدد -->
         <div class="box">
           <h3>تعديل الحرف المحدد</h3>
           <div id="emptyCharNote" class="hint">فعّل «التعديل مُمكّن» واختر حرفاً من الشريط لتغيير شكله أو موضعه.</div>
@@ -174,7 +436,7 @@
             <div class="sub-block">
               <label>
                 <span>لون مخصص للحرف</span>
-                <input id="charColorInput" type="color" value="#111827" />
+                <input id="charColorInput" type="color" value="#f8fafc" />
               </label>
             </div>
 
