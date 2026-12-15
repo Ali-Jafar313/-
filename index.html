@@ -1,59 +1,190 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>صانع المخطوطات العربية</title>
-    <!-- استدعاء خطوط عربية تراثية من Google Fonts --!>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>استوديو الخط والمخطوطات الحديث</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Aref+Ruqaa:wght@400;700&family=Aref+Ruqaa+Ink:wght@400;700&family=Cairo:wght@400;600;700;800&family=Changa:wght@400;600;700&family=El+Messiri:wght@400;600;700&family=Gulzar&family=Harmattan:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Katibeh&family=Lalezar&family=Lateef:wght@400;600;700&family=Mada:wght@400;600;700&family=Marhey:wght@400;600;700&family=Mirza:wght@400;600;700&family=Noto+Kufi+Arabic:wght@400;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Readex+Pro:wght@400;600;700&family=Reem+Kufi:wght@400;600;700&family=Reem+Kufi+Fun:wght@400;600;700&family=Reem+Kufi+Ink&family=Rakkas&family=Scheherazade+New:wght@400;600;700&family=Tajawal:wght@400;500;700;800&family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <div class="container">
-        <h1>مُنشئ المخطوطات العربية</h1>
-        
-        <div class="controls">
-            <textarea id="textInput" rows="4" placeholder="اكتب نص المخطوطة هنا... (مثال: بسم الله الرحمن الرحيم)"></textarea>
-            
-            <div class="options">
-                <label>نوع الخط:
-                    <select id="fontSelect">
-                        <option value="'Amiri', serif">خط النسخ (أميري)</option>
-                        <option value="'Aref Ruqaa', serif">خط الرقعة (عارف رقعة)</option>
-                        <option value="'Reem Kufi', sans-serif">خط كوفي (ريم كوفي)</option>
-                    </select>
-                </label>
+  <div class="studio">
+    <!-- شريط علوي مختصر وعملي -->
+    <header class="topbar">
+      <div class="title-group">
+        <span class="logo">خط</span>
+        <div>
+          <h1>استوديو الخط والمخطوطات</h1>
+          <small>تشكيل مستمر بنقطة تحكم، توهج حديث، وتعديل حر لكل حرف</small>
+        </div>
+      </div>
 
-                <label>حجم الخط:
-                    <input type="range" id="fontSize" min="24" max="90" value="45">
-                </label>
+      <div class="top-controls">
+        <button id="blankCanvasBtn" type="button" class="btn">لوحة فارغة</button>
+        <button id="toggleEditBtn" type="button" class="btn active-toggle">✓ التعديل مُمكّن</button>
+        <button id="undoBtn" type="button" class="btn">↶ تراجع</button>
+        <button id="redoBtn" type="button" class="btn">↷ إعادة</button>
+        <button id="exportBtn" type="button" class="btn primary">⬇ تصدير PNG</button>
+      </div>
+    </header>
 
-                <label>لون الحبر:
-                    <select id="inkColor">
-                        <option value="#1a110a">حبر أسود معتّق</option>
-                        <option value="#5c1916">حبر أحمر قاني (مداد)</option>
-                        <option value="#1e3f66">حبر أزرق نيلي</option>
-                        <option value="#8a6d3b">حبر ذهبي</option>
-                    </select>
-                </label>
+    <!-- شريط الكتابة والخط والتوهج -->
+    <section class="controls-bar">
+      <div class="write-box">
+        <input id="textInput" type="text" value="جمال الخط" placeholder="اكتب ما تريد هنا ليظهر فوراً..." />
+      </div>
 
-                <label>خلفية الورق:
-                    <select id="paperStyle">
-                        <option value="#f4e4bc">ورق بردي فاتح</option>
-                        <option value="#e2c896">ورق مخطوطة قديم</option>
-                        <option value="#d3b17d">جلد غزال داكن</option>
-                    </select>
-                </label>
+      <div class="grid-controls">
+        <label>
+          <span>الخط (25+ خط)</span>
+          <select id="fontSelect">
+            <option value="'Aref Ruqaa Ink', serif">عارف رقعة حبر</option>
+            <option value="'Aref Ruqaa', serif">عارف رقعة</option>
+            <option value="'Amiri', serif">أميري كلاسيك</option>
+            <option value="'Scheherazade New', serif">شهرزاد الجديد</option>
+            <option value="'Noto Naskh Arabic', serif">نوتو نسخ عربي</option>
+            <option value="'Noto Kufi Arabic', sans-serif">نوتو كوفي عربي</option>
+            <option value="'Noto Nastaliq Urdu', serif">نستعليق</option>
+            <option value="'Gulzar', serif">جولزار</option>
+            <option value="'Katibeh', serif">كاتبة</option>
+            <option value="'Mirza', serif">ميرزا</option>
+            <option value="'Lateef', serif">لطيف</option>
+            <option value="'Harmattan', sans-serif">هرمتان</option>
+            <option value="'Reem Kufi', sans-serif">ريم كوفي</option>
+            <option value="'Reem Kufi Fun', sans-serif">ريم كوفي فن</option>
+            <option value="'Reem Kufi Ink', sans-serif">ريم كوفي حبر</option>
+            <option value="'Rakkas', cursive">رقاص</option>
+            <option value="'Lalezar', cursive">لاله زار</option>
+            <option value="'Marhey', sans-serif">مرهي</option>
+            <option value="'El Messiri', sans-serif">المسيري</option>
+            <option value="'Cairo', sans-serif">كايرو</option>
+            <option value="'Tajawal', sans-serif">تجوّل</option>
+            <option value="'IBM Plex Sans Arabic', sans-serif">آي بي إم بلكس</option>
+            <option value="'Readex Pro', sans-serif">ريدكس برو</option>
+            <option value="'Mada', sans-serif">مدى</option>
+            <option value="'Changa', sans-serif">شانجا</option>
+            <option value="'Vazirmatn', sans-serif">وزير متن</option>
+          </select>
+        </label>
+
+        <label>
+          <span>حجم الخط: <b id="fontSizeVal">84</b>px</span>
+          <input id="fontSize" type="range" min="36" max="150" value="84" />
+        </label>
+
+        <label>
+          <span>لون الحبر</span>
+          <input id="inkColor" type="color" value="#111827" />
+        </label>
+
+        <label>
+          <span>توهج الحروف: <b id="glowStrengthVal">18</b></span>
+          <input id="glowStrength" type="range" min="0" max="60" value="18" />
+        </label>
+
+        <label>
+          <span>لون التوهج</span>
+          <input id="glowColor" type="color" value="#38bdf8" />
+        </label>
+
+        <label>
+          <span>خلفية اللوحة</span>
+          <select id="bgMode">
+            <option value="transparent">شفافة (PNG)</option>
+            <option value="#0b1020">داكن حديث</option>
+            <option value="#ffffff">أبيض ناصع</option>
+            <option value="#f6ebd2">ورق مخطوطة</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <!-- مساحة العمل الرئيسية -->
+    <main class="main-grid">
+      <div class="stage-card">
+        <div class="canvas-box">
+          <canvas id="studioCanvas" width="1120" height="400"></canvas>
+        </div>
+
+        <!-- شريط الحروف التفاعلي -->
+        <div class="strip-section">
+          <div class="strip-head">
+            <span>اختر أي حرف لتعديله (أو اسحب النقطة لضبط كثافة التشكيل):</span>
+            <span id="selectedBadge" class="badge">لا يوجد حرف محدد</span>
+          </div>
+          <div id="charStrip" class="char-strip"></div>
+        </div>
+      </div>
+
+      <!-- اللوحة الجانبية: نقطة التحكم بالتشكيل + تعديل الحرف -->
+      <aside class="side-panel">
+        <!-- نقطة تحكم حرة لكثافة التشكيل وتوزيعه -->
+        <div class="box">
+          <div class="box-header">
+            <h3>نقطة كثافة التشكيل</h3>
+            <span id="diacriticDensityLabel" class="mini-val">45%</span>
+          </div>
+          <p class="hint">اسحب النقطة داخل المربع (يمين/يسار = كثافة التشكيل، أعلى/أسفل = ارتفاع/انتشار الحركات)</p>
+          <div id="densityPad" class="density-pad" title="اسحب النقطة للتحكم بكثافة التشكيل">
+            <div class="crosshair-h"></div>
+            <div class="crosshair-v"></div>
+            <div id="densityKnob" class="density-knob"></div>
+          </div>
+        </div>
+
+        <!-- تعديل الحرف المحدد -->
+        <div class="box">
+          <h3>تعديل الحرف المحدد</h3>
+          <div id="emptyCharNote" class="hint">فعّل «التعديل مُمكّن» واختر حرفاً من الشريط لتغيير شكله أو موضعه.</div>
+
+          <div id="charEditor" class="hidden">
+            <div class="active-char-row">
+              <span>الحرف:</span>
+              <strong id="activeCharPreview">—</strong>
             </div>
 
-            <button id="downloadBtn">تحميل المخطوطة كصورة (PNG)</button>
-        </div>
+            <div class="sub-block">
+              <span class="sub-label">أشكال بديلة للحرف</span>
+              <div id="variantsList" class="variants-grid"></div>
+            </div>
 
-        <div class="canvas-container">
-            <canvas id="manuscriptCanvas" width="800" height="500"></canvas>
-        </div>
-    </div>
+            <div class="sub-block">
+              <label>
+                <span>إزاحة أفقية: <b id="dxVal">0</b>px</span>
+                <input id="dxRange" type="range" min="-90" max="90" value="0" />
+              </label>
+            </div>
 
-    <script src="script.js"></script>
+            <div class="sub-block">
+              <label>
+                <span>إزاحة رأسية: <b id="dyVal">0</b>px</span>
+                <input id="dyRange" type="range" min="-90" max="90" value="0" />
+              </label>
+            </div>
+
+            <div class="sub-block">
+              <label>
+                <span>تدوير الحرف: <b id="rotVal">0</b>°</span>
+                <input id="rotRange" type="range" min="-45" max="45" value="0" />
+              </label>
+            </div>
+
+            <div class="sub-block">
+              <label>
+                <span>لون مخصص للحرف</span>
+                <input id="charColorInput" type="color" value="#111827" />
+              </label>
+            </div>
+
+            <button id="resetOneBtn" type="button" class="btn full">إعادة ضبط هذا الحرف</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
