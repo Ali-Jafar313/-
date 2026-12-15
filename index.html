@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صانع المخطوطات العربية</title>
+    <!-- استدعاء خطوط عربية تراثية من Google Fonts --!>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>مُنشئ المخطوطات العربية</h1>
+        
+        <div class="controls">
+            <textarea id="textInput" rows="4" placeholder="اكتب نص المخطوطة هنا... (مثال: بسم الله الرحمن الرحيم)"></textarea>
+            
+            <div class="options">
+                <label>نوع الخط:
+                    <select id="fontSelect">
+                        <option value="'Amiri', serif">خط النسخ (أميري)</option>
+                        <option value="'Aref Ruqaa', serif">خط الرقعة (عارف رقعة)</option>
+                        <option value="'Reem Kufi', sans-serif">خط كوفي (ريم كوفي)</option>
+                    </select>
+                </label>
+
+                <label>حجم الخط:
+                    <input type="range" id="fontSize" min="24" max="90" value="45">
+                </label>
+
+                <label>لون الحبر:
+                    <select id="inkColor">
+                        <option value="#1a110a">حبر أسود معتّق</option>
+                        <option value="#5c1916">حبر أحمر قاني (مداد)</option>
+                        <option value="#1e3f66">حبر أزرق نيلي</option>
+                        <option value="#8a6d3b">حبر ذهبي</option>
+                    </select>
+                </label>
+
+                <label>خلفية الورق:
+                    <select id="paperStyle">
+                        <option value="#f4e4bc">ورق بردي فاتح</option>
+                        <option value="#e2c896">ورق مخطوطة قديم</option>
+                        <option value="#d3b17d">جلد غزال داكن</option>
+                    </select>
+                </label>
+            </div>
+
+            <button id="downloadBtn">تحميل المخطوطة كصورة (PNG)</button>
+        </div>
+
+        <div class="canvas-container">
+            <canvas id="manuscriptCanvas" width="800" height="500"></canvas>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
